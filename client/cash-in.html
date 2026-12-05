@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cash in - MARIBAI</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <main class="page" data-flow data-type="cash_in" data-submit="/transactions/cash-in" data-amount-laabel="Amount to add" data-total-label="You pay" data-success-title="Cash in successful">
+            <header class="topbar"><a class="btn-text" href="dashboard.html">&larr; back</a></header>
+
+            <section class="card" id="from-card">
+                    <h1>Cash in</h1>
+                        <p class="sub">Add money to your wallet.</p>
+                        <p class="sub" id="available"></p>
+                        <form id="flow-form" novalidate>
+                        <p class="banner" role="alert"></p>
+                    <div class="field">
+                        <label for="amount">Amount (PHP)</label>
+                        <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="err-amount">
+                        <p class="error" id="err-amount" role="alert"></p>
+                    </div>
+                    <div class="field">
+                        <label for="channel">Cash in using</label>
+                        <select id="channel" name="channel" aria-describedby="err-channel">
+                            <option value="">Choose a channel</option>
+                            <option value="bank">Linked bank account</option>
+                            <option value="card">Debit / credit card</option>
+                            <option value="otc">Over-the-counter partner</option>
+                        </select>
+                        <p class="error" id="err-channel" role="alert"></p>
+                    </div>
+                    <button class="btn" type="submit">Review</button>
+                </form>
+            </section>
+        </main>
+            <script src="js/api.js"></script>
+            <script src="js/ui.js"></script>
+            <script src="js/format.js"></script>
+            <script src="js/flow.js"></script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cash Out - MARIBAI E-Wallet</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <main class="page" data-flow data-type="cash_out" data-submit="/transactions/cash-out" data-pin="true" data-check-balance="true"
+                data-amount-label="Amount to withdraw" data-total-label="Taken from wallet" data-success-title="Cash out requested">
+            <header class="topbar"><a class="btn-text" href="/dashboard.html">&larr; Back</a></header>
+
+            <section class="card" id="form-card">
+            <h1>Cash out</h1>
+            <p class="sub">Move money from your wallet to a bank or pickup point.</p>
+            <p class="sub" id="available"></p>
+            <form id="flow-form" novalidate>
+                <p class="banner" role="alert"></p>
+                <div class="field">
+                <label for="amount">Amount (PHP)</label>
+                <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="err-amount">
+                <p class="error" id="err-amount" role="alert"></p>
+                </div>
+                <div class="field">
+                <label for="channel">Cash out to</label>
+                <select id="channel" name="channel" aria-describedby="err-channel">
+                    <option value="">Choose a channel</option>
+                    <option value="bank">Bank transfer</option>
+                    <option value="otc">Over-the-counter pickup</option>
+                </select>
+                <p class="error" id="err-channel" role="alert"></p>
+                </div>
+                <button class="btn" type="submit">Review</button>
+            </form>
+            </section>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/format.js"></script>
+        <script src="js/flow.js"></script>
+    </body>
+</html>

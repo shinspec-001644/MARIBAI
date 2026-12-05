@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receive Money - MARIBAI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar"><a class="btn-text" href="/dashboard.html">&larr; Back</a></header>
+
+    <section class="card" aria-labelledby="receive-title">
+      <h1 id="receive-title">Receive money</h1>
+      <p class="sub">Share your wallet ID, or let someone scan the code.</p>
+      <p class="banner" id="load-error" role="alert" hidden></p>
+
+      <div class="field">
+        <label for="req-amount">Request a specific amount <span class="hint">(optional)</span></label>
+        <input id="req-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="err-req-amount">
+        <p class="error" id="err-req-amount" role="alert"></p>
+      </div>
+
+      <div class="request-card" id="request-card" hidden>
+        <p class="request-name" id="r-name"></p>
+        <div class="qr" id="qr" role="img" aria-label="QR code for your payment link"></div>
+        <p class="muted" id="qr-fallback" hidden>The QR code could not load. Use the link or wallet ID below.</p>
+
+        <dl class="breakdown">
+          <div class="breakdown-row"><dt>Wallet ID</dt><dd class="money" id="r-wallet"></dd></div>
+          <div class="breakdown-row" id="r-handle-row" hidden><dt>Handle</dt><dd id="r-handle"></dd></div>
+          <div class="breakdown-row" id="r-amount-row" hidden><dt>Requested</dt><dd class="money" id="r-amount"></dd></div>
+        </dl>
+
+        <label for="r-link" class="sr-only">Payment link</label>
+        <input id="r-link" type="text" readonly>
+        <div class="stack">
+          <button class="btn" id="copy-link" type="button">Copy payment link</button>
+          <button class="btn btn-light" id="share" type="button" hidden>Share</button>
+        </div>
+        <p class="muted" id="copy-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/receive.js"></script>
+</body>
+</html>

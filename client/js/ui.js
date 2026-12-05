@@ -37,5 +37,16 @@
     }
   }
 
-  window.Ui = { clearErrors, showFieldErrors, showBanner, setBusy };
+  // "100.50" -> { centavos: 10050 } or { error: '...' }. String math only, never floats.
+  function parseAmount(text) {
+    const t = String(text).trim().replace(/,/g, '');
+    if (t == '') return { error: 'Enter an amount.'};
+    if (t.startsWith('-')) return { error: 'Enter a valid amount (Numbers only, up to 2 decimals).' };
+    const [whole, fraction = ''] = t.split('.');
+    const centavos = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    if (centavos <=0 ) return { error: 'Amount must be greater then zero'};
+    return { centavos };
+  }
+
+  window.Ui = { clearErrors, showFieldErrors, showBanner, setBusy, parseAmount };
 })();
