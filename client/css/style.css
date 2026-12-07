@@ -11,6 +11,7 @@
     --radius: 12px;
 }
 
+/* general classes accros all html */
 * {
     box-sizing: border-box;
 }
@@ -153,6 +154,7 @@ a {
     }
 }
 
+/* dashboard */
 .page-wide { 
     max-width: 720px; 
 }
@@ -181,7 +183,7 @@ a {
     place-items: center; 
     border-radius: 50%; 
     background: var(--primary);
-    color: #fff; 
+    color: rgb(255, 255, 255); 
     font-weight: 700; 
 }
 
@@ -194,13 +196,13 @@ a {
 }
 
 .badge-verified { 
-    background: #dff3e8; 
-    color: #135c39; 
+    background: rgb(223, 243, 232); 
+    color: rgb(19, 92, 57); 
 }
 
 .badge-unverified { 
-    background: #fff1d6; 
-    color: #7a4f00; 
+    background: rgb(255, 241, 214); 
+    color: rgb(122, 79, 0); 
 }
 
 .btn-text { 
@@ -216,7 +218,7 @@ a {
 }
 
 .btn-text:hover { 
-    background: #e8ecf8; 
+    background: rgb(232, 236, 248); 
 }
 
 .banner-row { 
@@ -232,17 +234,17 @@ a {
 
 .balance-card { 
     background: var(--primary); 
-    color: #fff; 
+    color: rgb(255, 255, 255); 
 }
 
 .balance-card .sub { 
-    color: #dbe3ff; 
+    color: rgb(219, 227, 255); 
     margin: 0; 
 }
 
 .wallet-id { 
     margin: 0; 
-    color: #dbe3ff; 
+    color: rgb(219, 227, 255); 
     overflow-wrap: anywhere; 
 }
 
@@ -272,7 +274,7 @@ a {
 }
 
 .action:hover { 
-    background: #e8ecf8; 
+    background: rgb(232, 236, 248); 
 }
 
 .action-icon { 
@@ -282,7 +284,7 @@ a {
     place-items: center; 
     font-size: 1.25rem; 
     border-radius: 50%; 
-    background: #e8ecf8; 
+    background: rgb(232, 236, 248); 
     color: var(--primary-dark); 
 }
 
@@ -331,7 +333,7 @@ h2 {
     display: grid; 
     place-items: center; 
     border-radius: 50%; 
-    background: #e8ecf8; 
+    background: rgb(232, 236, 248); 
     color: var(--primary-dark); 
     font-weight: 700; 
 }
@@ -365,7 +367,7 @@ h2 {
 }
 
 .amount.in { 
-    color: #135c39; 
+    color: rgb(19, 92, 57); 
 }
 
 .amount.out { 
@@ -382,11 +384,11 @@ h2 {
 }
 
 .status-completed { 
-    color: #135c39; 
+    color: rgb(19, 92, 57); 
 }
 
 .status-pending { 
-    color: #7a4f00; 
+    color: rgb(122, 79, 0); 
 }
 
 .status-failed { 
@@ -405,6 +407,7 @@ h2 {
     display: none !important; 
 }
 
+/* forms: select, dialog, breakdown, success */
 select {
     width: 100%;
     padding: 12px;
@@ -513,6 +516,7 @@ dialog.review::backdrop {
     font-weight: 700;
 }
 
+/* send money: recepeint lookup */
 .input-row {
     display: flex;
     gap: 8px;
@@ -559,6 +563,7 @@ dialog.review::backdrop {
     font-size: .875rem;
 }
 
+/* receive */
 .sr-only { 
     position: absolute; 
     width: 1px; 
@@ -605,4 +610,105 @@ dialog.review::backdrop {
 
 #r-link { 
     font-size: .875rem; color: var(--muted); 
+}
+
+/* history & receipt */
+.topbar-title {
+    flex: 1;
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.more {
+    margin-top: 12px;
+}
+
+.badge-complete {
+    background: rgb(223, 243, 232);
+    color: rgb(19, 92, 57);
+}
+
+.badge-pending {
+    background: rgb(255, 241, 214);
+    color: rgb(122, 79, 0);
+}
+
+.badge-failed {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.receipt {
+    text-align: center;
+}
+
+.receipt .breakdown {
+    text-align: left;
+}
+
+
+.receipt-type {
+    margin: 0;
+}
+
+.receipt-amount {
+    margin: 4px 0 8px;
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+@media print {
+
+    body {
+        background: rgb(255, 255, 255);
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}
+
+/* profile */
+.profile-head { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+    margin-bottom: 8px; 
+}
+
+.profile-head h2 { 
+    margin: 0 0 4px; 
+    overflow-wrap: anywhere; 
+}
+
+.avatar-lg { 
+    width: 64px; 
+    height: 64px; 
+    font-size: 1.5rem; 
+}
+
+.notice { 
+    background: rgb(223, 243, 232); 
+    color: rgb(19, 92, 57); 
+    border-radius: 8px; 
+    padding: 12px; 
+    margin-bottom: 16px; 
+}
+
+.notice:empty { 
+    display: none; 
+}
+
+#content > * + * { 
+    margin-top: 16px; 
 }

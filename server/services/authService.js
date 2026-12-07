@@ -3,10 +3,11 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const db = require('../db/connection');
 const AppError = require('../utils/AppError');
+const { normalizePhone } = require('../utils/phone');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PIN_RE = /^\d{4,6}$/;
-const CONTACT_RE = /^(\+?\d{7,15}|@[A-Za-z0-9_]{3,20})$/;
+const PHONE_MESSAGE = 'Enter a valid mobile number, like 0917 123 4567.';
 
 function validateRegistration({ email, fullName, password, pin, contact }) {
   const errors = {};
@@ -14,9 +15,7 @@ function validateRegistration({ email, fullName, password, pin, contact }) {
   if (!email || !EMAIL_RE.test(email.trim())) errors.email = 'Enter a valid email address.';
   if (!password || password.length < 8) errors.password = 'Password must be at least 8 characters.';
   if (!pin || !PIN_RE.test(pin)) errors.pin = 'PIN must be 4 to 6 digits.';
-  if (contact && !CONTACT_RE.test(contact.trim())) {
-    errors.contact = 'Use a mobile number or a handle like @juan.';
-  }
+  if (contact && !normalizePhone(contact)) errors.contact = PHONE_MESSAGE;
   return errors;
 }
 
@@ -58,13 +57,13 @@ function register(input) {
 
   const email = input.email.trim().toLowerCase();
   const fullName = input.fullName.trim();
-  const contact = input.contact ? input.contact.trim() : null;
+  const contact = input.contact ? normalizePhone(input.contact) : null; // saved in one standard form
 
   if (db.prepare('SELECT 1 FROM users WHERE email = ?').get(email)) {
     throw new AppError('Please fix the highlighted fields.', 409, { email: 'Email is already registered.' });
   }
   if (contact && db.prepare('SELECT 1 FROM users WHERE contact = ?').get(contact)) {
-    throw new AppError('Please fix the highlighted fields.', 409, { contact: 'Contact is already in use.' });
+    throw new AppError('Please fix the highlighted fields.', 409, { contact: 'This mobile number is already in use.' });
   }
 
   const passwordHash = bcrypt.hashSync(input.password, 10);
@@ -125,15 +124,16 @@ function updateProfile(userId, { displayName, contact }) {
   }
 
   if (contact !== undefined) {
-    const value = String(contact || '').trim();
-    if (value === '') {
-      updates.contact = null; // empty = remove contact
-    } else if (!CONTACT_RE.test(value)) {
-      errors.contact = 'Use a mobile number or a handle like @juan.';
-    } else if (db.prepare('SELECT 1 FROM users WHERE lower(contact) = lower(?) AND id != ?').get(value, userId)) {
-      errors.contact = 'Contact is already in use.';
+    const raw = String(contact || '').trim();
+    const phone = raw === '' ? null : normalizePhone(raw);
+    if (raw === '') {
+      updates.contact = null; // empty = remove the number
+    } else if (!phone) {
+      errors.contact = PHONE_MESSAGE;
+    } else if (db.prepare('SELECT 1 FROM users WHERE contact = ? AND id != ?').get(phone, userId)) {
+      errors.contact = 'This mobile number is already in use.';
     } else {
-      updates.contact = value;
+      updates.contact = phone;
     }
   }
 

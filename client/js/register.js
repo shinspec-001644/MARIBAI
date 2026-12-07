@@ -3,12 +3,11 @@ if (Api.getToken()) window.location.replace('/dashboard.html');
 const form = document.getElementById('register-form');
 const button = form.querySelector('button[type="submit"]');
 
-// Quick checks for instant feedback. The server repeats every check.
 function validate(v) {
   const errors = {};
   if (v.fullName.length < 2) errors.fullName = 'Full name is required.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = 'Enter a valid email address.';
-  if (v.contact && !/^(\+?\d{7,15}|@[A-Za-z0-9_]{3,20})$/.test(v.contact)) errors.contact = 'Use a mobile number or a handle like @juan.';
+  if (v.contact && !/^\+?[\d\s().-]{7,20}$/.test(v.contact)) errors.contact = 'Enter a valid mobile number, like 0917 123 4567.';
   if (v.password.length < 8) errors.password = 'Password must be at least 8 characters.';
   if (!/^\d{4,6}$/.test(v.pin)) errors.pin = 'PIN must be 4 to 6 digits.';
   return errors;

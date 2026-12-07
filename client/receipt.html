@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Receipt - MARIBAI E-Wallet</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+    <main class="page">
+        <header class="topbar no-print"><a class="btn-text" href="history.html">&larr; History</a></header>
+
+        <section class="card receipt" aria-labelledby="receipt-title">
+        <h1 id="receipt-title" class="sr-only">Transaction receipt</h1>
+        <p class="muted" id="loading">Loading receipt...</p>
+        <div class="banner" id="error" role="alert" hidden></div>
+
+            <div id="content" hidden>
+                <p class="sub receipt-type" id="r-type"></p>
+                <p class="receipt-amount money" id="r-amount"></p>
+                <span class="badge" id="r-status"></span>
+                <p class="sub" id="r-note"></p>
+                <dl class="breakdown" id="r-rows"></dl>
+                <div class="stack no-print">
+                    <button class="btn" id="print" type="button">Print receipt</button>
+                    <a class="btn btn-light btn-link" href="history.html">Back to history</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/format.js"></script>
+    <script src="js/receipt.js"></script>
+    </body>
+</html>

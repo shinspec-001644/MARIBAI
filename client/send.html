@@ -1,52 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Send money - MARIBAI</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
-        <main class="page" 
-        data-flow data-type="send" 
-        data-submit="/transcations/send" 
-        data-pin="true" data-check-balance="true" 
-        data-amount-label="Amount to send" 
-        data-total-label="Total deducted" 
-        data-success-title="Money sent">
-            <header class="topbar"><a class="btn-text" href="dashboard.html">&larr; Back</a></header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send Money - MARIBAI E-Wallet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page" data-flow data-type="send" data-submit="/transactions/send" data-pin="true" data-check-balance="true"
+        data-amount-label="Amount to send" data-total-label="Total deducted" data-success-title="Money sent">
+    <header class="topbar"><a class="btn-text" href="dashboard.html">&larr; Back</a></header>
 
-            <section class="card" id="form-card">
-                <h1>Send money</h1>
-                <p class="sub">Send to another e-wallet user. Transfers are free.</p>
-                <p class="sub" id="available"></p>
-                <form id="flow-form" novalidate>
-                    <p class="banner" role="alert"></p>
+    <section class="card" id="form-card">
+      <h1>Send money</h1>
+      <p class="sub">Send to another e-wallet user. Transfers are free.</p>
+      <p class="sub" id="available"></p>
+      <form id="flow-form" novalidate>
+        <p class="banner" role="alert"></p>
 
-                    <div class="field">
-                        <label for="recipient">Recipient <span class="hint">(wallet ID, email or @handle)</span></label>
-                        <div class="input-row">
-                            <input id="recipient" name="recipient" type="text" autocomplete="off" aria-describedby="err-recipient">
-                            <button class="btn btn-light btn-inline" id="lookup" type="button">Find</button>
-                        </div>
-                        <div class="recipient-card" id="recipient-result" aria-live="polite" hidden></div>
-                        </div>
+        <div class="field">
+          <label for="recipient">Recipient <span class="hint">(wallet ID, email, or mobile number)</span></label>
+          <div class="input-row">
+            <input id="recipient" name="recipient" type="text" autocomplete="off" aria-describedby="err-recipient">
+            <button class="btn btn-light btn-inline" id="lookup" type="button">Find</button>
+          </div>
+          <p class="error" id="err-recipient" role="alert"></p>
+          <div class="recipient-card" id="recipient-result" aria-live="polite" hidden></div>
+        </div>
 
-                    <div class="field">
-                            <label for="amount">Amount (PHP)</label>
-                            <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="err-amount">
-                            <p class="error" id="err-amount" role="alert"></p>
-                    </div>
+        <div class="field">
+          <label for="amount">Amount (PHP)</label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="err-amount">
+          <p class="error" id="err-amount" role="alert"></p>
+        </div>
 
-                        <button class="btn" type="submit">Review</button>
-                </form>
-            </section>
-        </main>
+        <button class="btn" type="submit">Review</button>
+      </form>
+    </section>
+  </main>
 
-        <script src="js/api.js"></script>
-        <script src="js/ui.js"></script>
-        <script src="js/format.js"></script>
-        <script src="js/flow.js"></script>
-        <script src="js/send.js"></script>
-    </body>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/send.js"></script>
+</body>
 </html>

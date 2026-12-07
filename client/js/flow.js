@@ -105,7 +105,7 @@
     const amount = Ui.parseAmount(body.amount || '');
     if (amount.error) errors.amount = amount.error;
     if (form.elements.channel && !body.channel) errors.channel = 'Choose a channel.';
-    if (form.elements.recipient && !(body.recipient || '').trim()) errors.recipient = 'Enter a wallet ID, email, or handle.';
+    if (form.elements.recipient && !(body.recipient || '').trim()) errors.recipient = 'Enter a wallet ID, email, or mobile number.';
     if (Ui.showFieldErrors(form, errors)) return;
 
     Ui.setBusy(reviewButton, true, 'Checking...');

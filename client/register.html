@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account - MARIBAI E-Wallet</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="page">
@@ -24,8 +24,8 @@
         <p class="error" id="err-email" role="alert"></p>
       </div>
       <div class="field">
-        <label for="contact">Mobile or handle <span class="hint">(optional, e.g. @juan)</span></label>
-        <input id="contact" name="contact" type="text" autocomplete="tel" aria-describedby="err-contact">
+        <label for="contact">Mobile number <span class="hint">(optional, e.g. 0917 123 4567)</span></label>
+        <input id="contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-contact">
         <p class="error" id="err-contact" role="alert"></p>
       </div>
       <div class="field">
@@ -40,11 +40,11 @@
       </div>
         <button class="btn" type="submit">Create account</button>
       </form>
-      <p class="center">Already registered? <a href="/login.html">Log in</a></p>
+      <p class="center">Already registered? <a href="login.html">Log in</a></p>
     </div>
   </main>
-  <script src="/js/api.js"></script>
-  <script src="/js/ui.js"></script>
-  <script src="/js/register.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/register.js"></script>
 </body>
 </html>

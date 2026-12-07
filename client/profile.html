@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - MARIBAI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="btn-text" href="dashboard.html">&larr; Back</a>
+      <h1 class="topbar-title">Profile</h1>
+      <button class="btn-text" id="logout" type="button">Log out</button>
+    </header>
+
+    <div class="banner banner-row" id="load-error" role="alert" hidden>
+      <span id="load-error-msg"></span>
+      <button class="btn-text" id="retry" type="button">Try again</button>
+    </div>
+    <p class="muted" id="loading">Loading your profile...</p>
+
+    <div id="content" hidden>
+      <section class="card" aria-labelledby="account-title">
+        <div class="profile-head">
+          <div class="avatar avatar-lg" id="avatar" aria-hidden="true"></div>
+          <div>
+            <h2 id="account-title"></h2>
+            <span class="badge" id="status"></span>
+          </div>
+        </div>
+
+        <dl class="breakdown">
+          <div class="breakdown-row"><dt>Email</dt><dd id="p-email"></dd></div>
+          <div class="breakdown-row"><dt>Wallet ID</dt><dd class="money" id="p-wallet"></dd></div>
+        </dl>
+
+        <div id="verify-box" hidden>
+          <p class="muted">Your account is not verified yet. Verification is simulated in this demo.</p>
+          <p class="banner" id="verify-error" role="alert"></p>
+          <button class="btn btn-light" id="verify" type="button">Verify my account</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="edit-title">
+        <h2 id="edit-title">Edit details</h2>
+        <form id="profile-form" novalidate>
+          <p class="notice" id="saved" role="status"></p>
+          <p class="banner" role="alert"></p>
+          <div class="field">
+            <label for="displayName">Display name</label>
+            <input id="displayName" name="displayName" type="text" autocomplete="name" aria-describedby="err-displayName">
+            <p class="error" id="err-displayName" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="contact">Mobile number <span class="hint">(optional, e.g. 0917 123 4567)</span></label>
+            <input id="contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-contact">
+            <p class="error" id="err-contact" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="limits-title">
+        <h2 id="limits-title">Your limits</h2>
+        <dl class="breakdown">
+          <div class="breakdown-row"><dt>Per transaction</dt><dd class="money" id="l-per"></dd></div>
+          <div class="breakdown-row"><dt>Daily limit</dt><dd class="money" id="l-daily"></dd></div>
+          <div class="breakdown-row"><dt>Used today</dt><dd class="money" id="l-used"></dd></div>
+          <div class="breakdown-row total"><dt>Left today</dt><dd class="money" id="l-left"></dd></div>
+        </dl>
+        <p class="muted">Limits apply to Send Money and Cash Out.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

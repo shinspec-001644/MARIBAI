@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard - MARIBAI E-Wallet</title>
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="page page-wide">
@@ -14,7 +14,7 @@
         <p class="greeting" id="greeting">Loading...</p>
         <span class="badge" id="status"></span>
       </div>
-      <a class="btn-text" href="/profile.html">Profile</a>
+      <a class="btn-text" href="profile.html">Profile</a>
       <button class="btn-text" id="logout" type="button">Log out</button>
     </header>
 
@@ -30,23 +30,23 @@
     </section>
 
     <nav class="actions" aria-label="Quick actions">
-      <a class="action" href="/send.html"><span class="action-icon" aria-hidden="true">&#8599;</span>Send</a>
-      <a class="action" href="/cash-in.html"><span class="action-icon" aria-hidden="true">+</span>Cash In</a>
-      <a class="action" href="/cash-out.html"><span class="action-icon" aria-hidden="true">&#8722;</span>Cash Out</a>
-      <a class="action" href="/receive.html"><span class="action-icon" aria-hidden="true">&#8601;</span>Receive</a>
+      <a class="action" href="send.html"><span class="action-icon" aria-hidden="true">&#8599;</span>Send</a>
+      <a class="action" href="cash-in.html"><span class="action-icon" aria-hidden="true">+</span>Cash In</a>
+      <a class="action" href="cash-out.html"><span class="action-icon" aria-hidden="true">&#8722;</span>Cash Out</a>
+      <a class="action" href="receive.html"><span class="action-icon" aria-hidden="true">&#8601;</span>Receive</a>
     </nav>
 
     <section class="card" aria-labelledby="activity-title">
       <div class="section-head">
         <h2 id="activity-title">Recent activity</h2>
-        <a href="/history.html">View all</a>
+        <a href="history.html">View all</a>
       </div>
       <p class="muted" id="activity-loading">Loading activity...</p>
       <ul class="txn-list" id="recent" hidden></ul>
       <div class="empty" id="empty" hidden>
         <p><strong>No transactions yet</strong></p>
         <p class="muted">Add money to your wallet to get started.</p>
-        <a href="/cash-in.html">Cash in now</a>
+        <a href="cash-in.html">Cash in now</a>
       </div>
     </section>
   </main>

@@ -5,6 +5,7 @@ const { parsePesos, formatPesos } = require('../utils/money');
 const { CHANNELS, SEND_FEE, quote } = require('./feeService');
 const { getWalletRow, getWallet, assertPerTxnLimit, assertDailyLimit } = require('./walletService');
 const { verifyPin } = require('./pinService');
+const { normalizePhone } = require('../utils/phone');
 
 const TYPES = ['cash_in', 'send', 'receive', 'cash_out'];
 const STATUSES = ['completed', 'pending', 'failed'];
@@ -96,10 +97,10 @@ function cashOut(userId, { amount, channel, pin }) {
 }
 
 // ---------- SEND MONEY (peer to peer) ----------
-// Finds a recipient by wallet ID, email, or handle/mobile number
+// Finds a recipient by wallet ID, email, or mobile number
 function findRecipient(senderUserId, input) {
   const q = String(input ?? '').trim();
-  if (!q) throw AppError.field('recipient', 'Enter a wallet ID, email, or handle.');
+  if (!q) throw AppError.field('recipient', 'Enter a wallet ID, email, or mobile number.');
 
   const row = db
     .prepare(
@@ -108,9 +109,9 @@ function findRecipient(senderUserId, input) {
        FROM users u JOIN wallets w ON w.user_id = u.id
        WHERE w.wallet_number = ? OR lower(u.email) = lower(?) OR lower(u.contact) = lower(?)`
     )
-    .get(q.toUpperCase(), q, q);
+    .get(q.toUpperCase(), q, normalizePhone(q) || q);
 
-  if (!row) throw AppError.field('recipient', 'No account found. Check the wallet ID, email, or handle.', 404);
+  if (!row) throw AppError.field('recipient', 'No account found. Check the wallet ID, email, or mobile number.', 404);
   if (row.user_id === senderUserId) throw AppError.field('recipient', 'You cannot send money to yourself.');
   return row;
 }
