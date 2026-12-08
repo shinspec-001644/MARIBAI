@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "nodemon server/server.js",
-    "start": "node server/server.js"
+    "start": "node server/server.js",
+    "seed": "node server/server.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
